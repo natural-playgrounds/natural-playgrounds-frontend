@@ -5,10 +5,9 @@ import Router from "next/router";
 import Image from "next/image";
 import axios from "axios";
 import { jsPDF } from "jspdf";
-import { useRef } from "react";
-import ReactToPrint from "react-to-print";
+
 const Purchase = (props) => {
-  const instructionsRef = useRef(null);
+
   const money = value => Number(value || 0).toLocaleString("en-US", {style:"currency",currency:"USD"});
   const statusText = props.payment_status === "COMPLETED" ? "Payment received." : props.payment_status === "PENDING" ? "Payment pending." : `Payment status: ${props.payment_status || "Unknown"}`;
   const downloadOrder = () => {
@@ -40,6 +39,13 @@ const Purchase = (props) => {
     line("Total: " + money(Number(props.order_total) + Number(props.customer_shipping)), 14);
     doc.save("Order-" + props.sale_number + ".pdf");
   };
+  if (props.instructionsOnly) return <main className="mx-auto max-w-4xl p-6">
+    <Head><title>Installation Instructions - Order {props.sale_number}</title></Head>
+    <style>{`@page { size: letter; margin: 0.5in; } @media print { body * { visibility: hidden; } #installation-document, #installation-document * { visibility: visible; } #installation-document { position: absolute; left: 0; top: 0; width: 100%; } .no-print { display: none !important; } } #installation-document img { max-width: 100%; height: auto; }`}</style>
+    <div className="no-print mb-6"><a href={`/purchase/${props.orderId}`} className="underline">Back to Order</a><button onClick={() => window.print()} className="block mt-4 rounded bg-green-800 px-5 py-3 text-white">Print / Save PDF</button></div>
+    <article id="installation-document"><h1>Installation Instructions — Order #{props.sale_number}</h1>
+    {(props.instructions || []).map((p,i) => <section key={p.href} style={{breakBefore:i ? "page" : "auto"}}><h2>{p.name}</h2>{p.instructions ? <div dangerouslySetInnerHTML={{__html:p.instructions}} /> : <p>Instructions unavailable. Contact info@naturalplaygrounds.com.</p>}</section>)}</article>
+    </main>;
   return (
     <div className="bg-white">
       <Head>
@@ -58,11 +64,7 @@ const Purchase = (props) => {
           </p>
           <a href="/account" className="block mt-4 underline">Back to Order History</a>
           <button type="button" onClick={downloadOrder} className="mt-6 rounded bg-green-800 px-5 py-3 font-semibold text-white">Download Order PDF</button>
-          <ReactToPrint documentTitle={`Installation-Instructions-${props.sale_number}`} content={() => instructionsRef.current} pageStyle="@page { size: letter; margin: 0.5in; } @media print { img { max-width: 100%; height: auto; } }" trigger={() => <button type="button" className="mt-3 block rounded bg-green-800 px-5 py-3 font-semibold text-white">Print / Save Installation Instructions PDF</button>} />
-          <div style={{display:"none"}}><div ref={instructionsRef}>
-            <h1>Installation Instructions — Order #{props.sale_number}</h1>
-            {(props.instructions || []).map((p,i) => <section key={p.href} style={{breakBefore:i ? "page" : "auto"}}><h2>{p.name}</h2>{p.instructions ? <div dangerouslySetInnerHTML={{__html:p.instructions}} /> : <p>Instructions unavailable. Contact info@naturalplaygrounds.com.</p>}</section>)}
-          </div></div>
+          <a href={`/purchase/${props.orderId}?instructions=1`} className="mt-3 block rounded bg-green-800 px-5 py-3 font-semibold text-white">View / Print Installation Instructions</a>
         </div>
 
         <div className="mt-10 border-t border-gray-200">
@@ -184,7 +186,7 @@ export async function getServerSideProps(ctx) {
       const data = await response.data;
       const instructions = [...new Map(data.products.map(p => [p.instruction_key || p.href, {href:p.instruction_key || p.href, name:p.instruction_key?.startsWith("option-") ? [p.name,p.option].filter(Boolean).join(" — ") : p.name, instructions:p.instructions || ""}])).values()];
       return {
-        props: { ...data, token, instructions },
+        props: { ...data, token, instructions, orderId: String(ctx.query.id), instructionsOnly: ctx.query.instructions === "1" },
       };
     } else {
       // https://github.com/developit/unfetch#caveats
