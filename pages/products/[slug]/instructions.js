@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import ReactToPrint from "react-to-print";
 
-const Instructions = ({ product }) => {
+const Instructions = ({ product, selectedOption }) => {
   const instructions = useRef(null);
 
   const pageStyle = `
@@ -57,10 +57,11 @@ const Instructions = ({ product }) => {
           </div>
         </div>
         <div className="w-full print:px-12" ref={instructions}>
+          {selectedOption && <h2 className="text-xl font-bold mb-4">{selectedOption.name}</h2>}
           <div
             className="mt-1 font-medium text-gray-900"
             dangerouslySetInnerHTML={{
-              __html: product.instructions,
+              __html: (selectedOption && product.option_instructions?.[selectedOption.id]) || product.instructions || "",
             }}
           />
         </div>
@@ -69,33 +70,16 @@ const Instructions = ({ product }) => {
   );
 };
 
-export async function getStaticProps({ params }) {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/products/${params.slug}/?format=json`
+export async function getServerSideProps({ params, query, res }) {
+  res.setHeader("Cache-Control", "no-store");
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/api/products/${encodeURIComponent(params.slug)}/?format=json`
   );
-
-  return {
-    props: {
-      product: await res.json(),
-    },
-  };
-}
-export async function getStaticPaths() {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/products/?format=json`
-  );
-  const products = await res.json();
-  const paths = products.map((product) => {
-    return {
-      params: {
-        slug: product.slug.toString(),
-      },
-    };
-  });
-  return {
-    paths,
-    fallback: false,
-  };
+  if (response.status === 404) return { notFound: true };
+  if (!response.ok) throw new Error("Unable to load current instructions");
+  const product = await response.json();
+  const selectedOption = (product.options || []).find(o => String(o.id) === query.option) || null;
+  return { props: { product, selectedOption } };
 }
 
 export default Instructions;
