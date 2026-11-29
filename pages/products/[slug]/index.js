@@ -26,6 +26,8 @@ export default function Product({ product }) {
       }
     }
   }, [option, product.options]);
+  const hasInstructions = Boolean(product.instructions_url || (option && product.option_instructions?.[option]));
+  const instructionsHref = `/products/${product.slug}/instructions/${option ? `?option=${encodeURIComponent(option)}` : ""}`;
   return (
     <main className="max-w-6xl mx-auto sm:pt-16 sm:px-6 lg:px-8">
       <Head>
@@ -178,23 +180,23 @@ export default function Product({ product }) {
                   </div>
                 </form>
                 <div className="flex flex-col space-y-8 border-t-2 border-gray-100">
-                  {product.instructions_url || product.product_pdf_url ? (
+                  {hasInstructions || product.product_pdf_url ? (
                     <section aria-labelledby="details-heading" className="mt-4">
                       <h2 className="text-xl font-bold text-gray-900">
                         Additional details
                       </h2>
 
                       <div className="flex flex-col space-y-4 pt-4">
-                        {product.instructions_url && (
+                        {hasInstructions && (
                           <div>
                             {loggedIn ? (
-                              <Link href={product.instructions_url} className="text-lg cursor-pointer">
-                                View Instructions
+                              <Link href={instructionsHref} className="text-lg cursor-pointer">
+                                View Installation Instructions
                               </Link>
                             ) : (
                               <Link href={`/login/`} className="text-lg cursor-pointer">
                                 <div>
-                                  View Instructions{" "}
+                                  View Installation Instructions{" "}
                                   <span className="underline">
                                     (must login)
                                   </span>
