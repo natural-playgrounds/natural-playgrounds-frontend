@@ -395,47 +395,22 @@ export default function WidgetChooser({ obj, results, category }) {
         </div>
       )}
       {obj.widget_type === "Learn More" && (
-        <div className="relative">
-          <div className="flex flex-col md:space-x-12 learn-more py-6 wide-load w-full">
-            <div>
-              <div className="w-full flex flex-col md:flex-row">
-                <div className="w-full md:w-1/3 flex justify-center">
-                  <div className="relative w-3/4 h-64">
-                    {obj.image_one_url && (
-                      <NaturalImage
-                        obj={obj}
-                        image={obj.image_one_url}
-                        alt_text={obj.image_one_alt_text}
-                      />
-                    )}
-                  </div>
-                </div>
-                <div className="w-full md:w-1/3 flex flex-col space-y-8 items-center justify-start">
-                  <Link href="/about" className="cursor-pointer no-underline">
-                    <Title title={obj.title} added_class="learn-more " />
-                  </Link>
-                  <Link href="/about" className="inline-flex items-center justify-center rounded-md bg-dark-green px-4 py-3 text-white font-semibold text-center no-underline w-full">
-                    About Our Company
-                  </Link>
-                  <Link href="/faq" className="inline-flex items-center justify-center rounded-md bg-dark-green px-4 py-3 text-white font-semibold text-center no-underline w-full">
-                    Learn About Natural Playgrounds
-                  </Link>
-                </div>
-                <div className="w-full md:w-1/3 flex justify-center">
-                  <div className="relative w-3/4 h-64">
-                    {obj.image_two_url && (
-                      <NaturalImage
-                        obj={obj}
-                        image={obj.image_two_url}
-                        alt_text={obj.image_two_alt_text}
-                      />
-                    )}
-                  </div>
-                </div>
+        <section className="wide-load py-8">
+          <div className="text-center mb-6"><Title title="Learn More" /></div>
+          <div className="grid grid-cols-2 gap-4 md:gap-10 items-stretch">
+            {[
+              { image: obj.image_one_url, alt: obj.image_one_alt_text || "About our company", href: "/about", label: "About Our Company" },
+              { image: obj.image_two_url, alt: obj.image_two_alt_text || "Natural playground", href: "/faq", label: "About Natural Playgrounds" },
+            ].map(item => (
+              <div key={item.href} className="flex flex-col min-w-0 gap-4">
+                <Link href={item.href} className="relative block w-full overflow-hidden rounded-md" style={{aspectRatio: "4 / 3"}}>
+                  {item.image && <Image src={item.image} alt={item.alt} fill className="object-cover" sizes="50vw" />}
+                </Link>
+                <Link href={item.href} className="flex flex-1 items-center justify-center rounded-md bg-dark-green px-3 py-3 text-white font-semibold text-sm md:text-base text-center no-underline min-h-[64px]">{item.label}</Link>
               </div>
-            </div>
+            ))}
           </div>
-        </div>
+        </section>
       )}
       {obj.widget_type === "Contact Us" && <ContactUs />}
       {obj.widget_type === "Videos" && (
