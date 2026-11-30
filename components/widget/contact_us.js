@@ -37,6 +37,7 @@ export default function Profile() {
           setName();
           setEmail();
           setMessage();
+          setCaptcha(null);
         } else {
           throw new Error(await res.data);
         }
@@ -64,6 +65,8 @@ export default function Profile() {
             <p className="mt-2 text-sm text-gray-900">
               Natural Playgrounds Company
             </p>
+            <p className="mt-3 text-lg font-semibold"><a href="tel:8882908405">888-290-8405</a></p>
+            <p className="mt-2 text-sm text-gray-900">General Inquiries, Product Sales, Design Services &amp; Project Estimates</p>
             <p className="mt-2 text-sm text-gray-900">
               Email:{" "}
               <a href="mailto:info@naturalplaygrounds.com">
@@ -71,6 +74,7 @@ export default function Profile() {
               </a>
             </p>
           </div>
+          <div className="mt-4"><h2 className="font-semibold text-dark-green">Real-Time Installation Support</h2><p>Call <a href="tel:8882908405">888-290-8405</a> for assistance with your installation.</p></div>
           <div className="pt-4">
             {!isSubmitting ? (
               <form
@@ -136,6 +140,8 @@ export default function Profile() {
                 <ReCAPTCHA
                   sitekey="6Le9mjwcAAAAAAu37I4HaFLVI30idmZpAHgCW81K"
                   onChange={onChange}
+                  onExpired={() => setCaptcha(null)}
+                  onErrored={() => setCaptcha(null)}
                 />
 
                 <div className="w-full sm:col-span-6">
