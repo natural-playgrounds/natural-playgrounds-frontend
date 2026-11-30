@@ -19,6 +19,8 @@ const navigation = [
   { name: "Store Products", href: "/products/", current: false },
   { name: "Services", href: "/design/", current: false },
   { name: "Gallery", href: "/gallery/", current: false },
+  { name: "Grant Finder", href: "/grants", current: false },
+  { name: "News & Insights", href: "/news", current: false },
 ];
 
 const mobileNavigation = [
@@ -26,6 +28,8 @@ const mobileNavigation = [
   { name: "Store Products", href: "/products/", current: false },
   { name: "Services", href: "/design/", current: false },
   { name: "Gallery", href: "/gallery/", current: false },
+  { name: "Grant Finder", href: "/grants", current: false },
+  { name: "News & Insights", href: "/news", current: false },
   { name: "Shopping Cart", href: "/cart/", current: false },
   { name: "My Account", href: "/account/", current: false },
 ];
@@ -157,7 +161,7 @@ export default function Example() {
               <div className=" flex-1">
                 <div className="wide-load">
                   <nav
-                    className="hidden lg:py-2 lg:flex lg:space-x-8"
+                    className="hidden lg:py-2 lg:flex lg:flex-wrap lg:gap-2"
                     aria-label="Global"
                   >
                     {navigation.map((item) => (
@@ -165,7 +169,7 @@ export default function Example() {
                         className={
                           "rounded-md py-2 px-3 inline-flex items-center text-sm uppercase font-medium text-white  no-underline"
                         }
-                        aria-current={item.current ? "page" : undefined}
+                        aria-current={router.asPath.split("?")[0].replace(/\/$/, "") === item.href.replace(/\/$/, "") ? "page" : undefined}
                         href={item.href}
                         key={item.href}
                       >
@@ -189,7 +193,7 @@ export default function Example() {
                   href={item.href} 
                   key={item.name}
                   className="block rounded-md py-2 px-3 text-base font-medium no-underline"
-                  aria-current={item.current ? "page" : undefined}
+                  aria-current={router.asPath.split("?")[0].replace(/\/$/, "") === item.href.replace(/\/$/, "") ? "page" : undefined}
                 >
                   {item.name}
                 </Link>
