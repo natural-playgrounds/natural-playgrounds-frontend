@@ -15,7 +15,8 @@ const navigation = {
   ],
   policies: [
     { name: "Privacy Policy", href: "/privacy" },
-    { name: "Terms & Conditions", href: "/toc" },
+    { name: "Website Terms of Use", href: "/toc" },
+    { name: "Terms of Sale", href: "/terms-of-sale" },
   ],
 };
 
