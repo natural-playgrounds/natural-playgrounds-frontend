@@ -179,6 +179,11 @@ export default function Product({ product }) {
                     )}
                   </div>
                 </form>
+                <aside className="rounded-lg border border-gray-200 border-l-4 border-l-dark-green p-4">
+                  <h2 className="text-lg font-bold text-dark-green">Real-Time Installation Support</h2>
+                  <p className="mt-2 text-sm text-gray-700">Our products are designed for straightforward installation. Most maintenance staff can install our equipment with ease. We provide detailed installation instructions and real-time remote support to guide you through the process.</p>
+                  <p className="mt-2 text-sm"><a href="tel:8882908405">888-290-8405</a></p>
+                </aside>
                 <div className="flex flex-col space-y-8 border-t-2 border-gray-100">
                   {hasInstructions || product.product_pdf_url ? (
                     <section aria-labelledby="details-heading" className="mt-4">
