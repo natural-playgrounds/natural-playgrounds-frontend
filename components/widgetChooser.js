@@ -410,7 +410,7 @@ export default function WidgetChooser({ obj, results, category }) {
                     )}
                   </div>
                 </div>
-                <div className="w-full md:w-1/3 flex flex-col space-y-8 items-center justify-end">
+                <div className="w-full md:w-1/3 flex flex-col space-y-8 items-center justify-start">
                   <Link href="/about" className="cursor-pointer no-underline">
                     <Title title={obj.title} added_class="learn-more " />
                   </Link>
