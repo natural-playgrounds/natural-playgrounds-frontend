@@ -1,6 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [
+      { source: '/manufacturing', destination: '/products', permanent: true },
+      { source: '/manufacturing-services', destination: '/products', permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {
