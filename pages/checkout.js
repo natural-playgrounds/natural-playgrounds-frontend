@@ -47,6 +47,7 @@ const Checkout = (props) => {
   const { cartTotal, items, removeItem, updateItemQuantity, emptyCart } =
     useCart();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   const [quote, setQuote] = useState(null);
   const [quoteError, setQuoteError] = useState(false);
@@ -137,7 +138,7 @@ const Checkout = (props) => {
   async function handleSubmit(e) {
     try {
       e.preventDefault();
-      if (!currentQuote || isSubmitting) return;
+      if (!currentQuote || isSubmitting || !acceptedTerms) return;
       if (!shippingZip || !billingZip) { toast.error("Please select complete shipping and billing addresses with ZIP or postal codes."); return; }
 
 
@@ -158,6 +159,8 @@ const Checkout = (props) => {
         company: company,
         phone: phone,
         items: items,
+        terms_accepted: acceptedTerms,
+        terms_version: "2026-11-29",
       });
 
       if (res.status === 201) {
@@ -529,6 +532,7 @@ const Checkout = (props) => {
                 <h2 className="text-lg font-medium text-gray-900">Save Your Order</h2>
                 <p className="mt-2 text-sm text-gray-600">No payment information is required. We will review your order and shipping costs before arranging payment.</p>
                 <div className="border-t border-gray-200 py-6">
+                  <div className="mb-4 border rounded p-4 text-sm"><p className="font-semibold">All sales are final. Inspect and photograph every shipment upon delivery. Document damage or shortages on the delivery receipt and report them the same day.</p><label className="flex gap-2 items-start mt-3"><input type="checkbox" required checked={acceptedTerms} onChange={e=>setAcceptedTerms(e.target.checked)}/><span>I accept the <a href="/terms-of-sale" target="_blank" rel="noopener noreferrer" className="underline">Terms of Sale</a> and acknowledge the shipment inspection requirements.</span></label></div>
                   {items.length <= 0 ? (
                     <p className="text-white bg-red-600 p-4 border-left-4 border-red-800">
                       Cart can&apos;t be empty
@@ -538,7 +542,7 @@ const Checkout = (props) => {
                       {items.length > 0 &&
                         !shippingDirty &&
                         (billingShippingSame || !billingDirty) ? (
-                        <button type="submit" disabled={isSubmitting || !currentQuote || !shippingZip || !billingZip} className="w-full button disabled:opacity-50">
+                        <button type="submit" disabled={isSubmitting || !currentQuote || !shippingZip || !billingZip || !acceptedTerms} className="w-full button disabled:opacity-50">
                           Save Order
                         </button>
                       ) : null}
