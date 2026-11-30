@@ -179,6 +179,7 @@ export default function Product({ product }) {
                     )}
                   </div>
                 </form>
+                <Link href="/grants" className="text-sm underline">Need funding for your playground? Explore grant opportunities.</Link>
                 <aside className="rounded-lg border border-gray-200 border-l-4 border-l-dark-green p-4">
                   <h2 className="text-lg font-bold text-dark-green">Real-Time Installation Support</h2>
                   <p className="mt-2 text-sm text-gray-700">Our products are designed for straightforward installation. Most maintenance staff can install our equipment with ease. We provide detailed installation instructions and real-time remote support to guide you through the process.</p>
