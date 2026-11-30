@@ -32,31 +32,12 @@ export default function Gallery({ gallery }) {
   );
 }
 
-export async function getStaticProps({ params }) {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/gallery/${params.slug}/?format=json`
-  );
-  var body = await res.json();
-  return {
-    props: {
-      gallery: body[0],
-    },
-  };
-}
-export async function getStaticPaths() {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/gallery/?format=json`
-  );
-  const galleries = await res.json();
-  const paths = galleries.map((gallery) => {
-    return {
-      params: {
-        slug: gallery.slug.toString(),
-      },
-    };
-  });
-  return {
-    paths,
-    fallback: false,
-  };
+export async function getServerSideProps({ params, res }) {
+  res.setHeader("Cache-Control", "private, no-store, max-age=0");
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/gallery/${encodeURIComponent(params.slug)}/?format=json`, { cache: "no-store", headers: { "Cache-Control": "no-cache" } });
+  if (response.status === 404) return { notFound: true };
+  if (!response.ok) throw new Error("Gallery API request failed");
+  const body = await response.json();
+  if (!Array.isArray(body) || !body[0]) return { notFound: true };
+  return { props: { gallery: body[0] } };
 }
