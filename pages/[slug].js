@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Link from "next/link";
 import Hero from "../components/hero";
 import WidgetChooser from "../components/widgetChooser";
 import { useCartSlide } from "../hooks/use-cart-slide.js";
@@ -19,6 +20,7 @@ export default function Page({ page, results, selected, category }) {
       </Head>
       <Hero title={page.title} sub_title={page.sub_title} />
       <div className="flex flex-col relative" style={{ minHeight: "600px" }}>
+        {["design", "design-consultation-services", "news"].includes(page.slug) && <div className="max-w-5xl mx-auto px-4 py-6"><Link href="/grants" className="underline font-semibold">Explore our Playground Grant Finder</Link><p>Find funding opportunities by state, organization and project type.</p></div>}
         {page.widgets &&
           page.widgets.map((object, i) => (
             <WidgetChooser
