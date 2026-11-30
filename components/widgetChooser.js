@@ -223,63 +223,26 @@ export default function WidgetChooser({ obj, results, category }) {
         </section>
       )}
       {obj.widget_type === "Services" && (
-        <div className="relative">
-          <div className="flex flex-col services py-8 items-center">
-            <div className="wide-load">
-              <div className="w-full justify-center flex flex-col items-center">
-                <Title title="Explore Our Products & Services" />
-              </div>
-            </div>
-            <div className="wide-load w-full pt-8">
-              <div className="w-full flex flex-col md:flex-row space-y-6 md:space-y-0">
-                <div className="w-full md:w-1/3 flex justify-center">
-                  <div className="relative w-3/4 h-64">
-                    <Image
-                      className="object-cover "
-                      src={obj.image_one_url}
-                      alt={obj.image_one_alt_text}
-                      fill
-                    />
-                  </div>
+        <section className="services py-8">
+          <div className="wide-load">
+            <div className="text-center mb-6"><Title title="What We Do" /></div>
+            <div className="grid grid-cols-2 gap-4 md:gap-10 items-stretch">
+              {[
+                { title: "Manufacturing", image: obj.image_one_url, alt: obj.image_one_alt_text || "Natural playground equipment", description: "We design and manufacture natural playground equipment that encourages exploration, imagination and physical development.", href: "/products", button: "Explore Our Products" },
+                { title: "Design Services", image: obj.image_two_url, alt: obj.image_two_alt_text || "Natural playground design", description: "With over 30 years of experience, we design beautiful, imaginative natural playgrounds tailored to your space and budget.", href: "/design", button: "Explore Design Services" },
+              ].map(service => (
+                <div key={service.title} className="flex flex-col min-w-0 text-center">
+                  <Link href={service.href} className="relative block w-full overflow-hidden rounded-md" style={{aspectRatio: "4 / 3"}}>
+                    {service.image && <Image src={service.image} alt={service.alt} fill className="object-cover" sizes="50vw" />}
+                  </Link>
+                  <h3 className="text-lg md:text-2xl font-semibold mt-4 mb-2">{service.title}</h3>
+                  <p className="text-sm md:text-base mb-4 flex-1">{service.description}</p>
+                  <Link href={service.href} className="flex items-center justify-center rounded-md bg-dark-green px-3 py-3 text-white font-semibold text-sm md:text-base no-underline min-h-[64px]">{service.button}</Link>
                 </div>
-                <div className="w-full md:w-1/3 flex flex-col space-y-12 items-center">
-                  <div>
-                    <Link href="/manufacturing" className="flex flex-col items-center no-underline">
-                      <Image
-                        src={Manufacturing}
-                        width={50}
-                        height={50}
-                        alt="Manufacturing Image"
-                      />
-                      <span className="mt-4 inline-flex items-center justify-center rounded-md bg-dark-green px-4 py-3 text-white font-semibold text-center no-underline w-full">Manufacturing</span>
-                    </Link>
-                  </div>
-                  <div>
-                    <Link href="/design" className="flex flex-col items-center no-underline">
-                      <Image
-                        src={Design}
-                        width={50}
-                        height={50}
-                        alt="Design Image"
-                      />
-                      <span className="mt-4 inline-flex items-center justify-center rounded-md bg-dark-green px-4 py-3 text-white font-semibold text-center no-underline w-full">Design Services</span>
-                    </Link>
-                  </div>
-                </div>
-                <div className="w-full md:w-1/3 flex justify-center">
-                  <div className="relative w-3/4 h-64">
-                    <Image
-                      className="object-cover"
-                      src={obj.image_two_url}
-                      alt={obj.image_two_alt_text}
-                      fill
-                    />
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
-        </div>
+        </section>
       )}
       {obj.widget_type === "Full Width Text" && (
         <div className="relative">
