@@ -9,22 +9,27 @@ const Instructions = ({ product, selectedOption }) => {
   const instructions = useRef(null);
 
   const pageStyle = `
-  @page {
-    size: 80mm 50mm;
-  }
-
-  @media all {
-    .pagebreak {
-      display: none;
+    @page { size: letter; margin: 0.65in; }
+    .manual { font-family: Arial, sans-serif; color: #202520; line-height: 1.65; font-size: 16px; }
+    .manual h1 { font-size: 26px; font-weight: 700; margin: 0 0 12px; }
+    .manual h2, .manual h3, .manual h4 { font-weight: 700; margin: 1.4em 0 0.5em; line-height: 1.3; }
+    .manual h2 { font-size: 22px; }
+    .manual h3 { font-size: 19px; }
+    .manual p { margin: 0 0 1em; }
+    .manual ul, .manual ol { padding-left: 1.6em; margin: 0.8em 0 1.2em; }
+    .manual ul { list-style: disc; }
+    .manual ol { list-style: decimal; }
+    .manual li { margin-bottom: 0.6em; }
+    .manual img { max-width: 100% !important; height: auto !important; display: block; margin: 1em auto; }
+    .manual table { max-width: 100%; border-collapse: collapse; }
+    .manual td, .manual th { padding: 0.4em; overflow-wrap: anywhere; }
+    @media print {
+      .manual { font-size: 11pt; color: black; }
+      .manual h1, .manual h2, .manual h3, .manual h4 { break-after: avoid; }
+      .manual img, .manual tr { break-inside: avoid; }
+      .manual { width: 100%; max-width: none; padding: 0; }
     }
-  }
-
-  @media print {
-    .pagebreak {
-      page-break-before: always;
-    }
-  }
-`;
+  `;
 
   return (
     <main className="max-w-6xl mx-auto sm:pt-16 sm:px-6 lg:px-8 print:m-8">
@@ -53,17 +58,25 @@ const Instructions = ({ product, selectedOption }) => {
                 </button>
               )}
               content={() => instructions.current}
+              pageStyle={pageStyle}
             />
           </div>
         </div>
-        <div className="w-full print:px-12" ref={instructions}>
+        <div className="manual w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 print:p-0" ref={instructions}>
+          <style>{pageStyle}</style>
+          <h1>Installation Instructions</h1>
+          <h2>{product.name}</h2>
           {selectedOption && <h2 className="text-xl font-bold mb-4">{selectedOption.name}</h2>}
           <div
-            className="mt-1 font-medium text-gray-900"
+            className="mt-4 overflow-x-auto"
             dangerouslySetInnerHTML={{
-              __html: (selectedOption && product.option_instructions?.[selectedOption.id]) || product.instructions || "",
+              __html: (selectedOption && product.option_instructions?.[selectedOption.id]) || product.instructions || "<p>Installation instructions are not currently available online. Please contact us for product-specific guidance before installation.</p>",
             }}
           />
+          <aside className="mt-8 pt-4 border-t border-gray-300">
+            <h3>Need Installation Assistance?</h3>
+            <p>We provide real-time installation support. Call <a href="tel:8882908405">888-290-8405</a>.</p>
+          </aside>
         </div>
       </div>
     </main>
