@@ -35,6 +35,10 @@ export default function Page({ page, results, selected, category }) {
 }
 
 export async function getServerSideProps({ params, res }) {
+  if (["manufacturing", "manufacturing-services"].includes(params.slug)) {
+    return { redirect: { destination: "/products", permanent: true } };
+  }
+
   try {
     const base = process.env.NEXT_PUBLIC_API_URL;
 
