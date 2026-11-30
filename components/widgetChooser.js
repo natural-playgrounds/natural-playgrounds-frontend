@@ -198,16 +198,29 @@ export default function WidgetChooser({ obj, results, category }) {
         </div>
       )}
       {obj.widget_type === "Store" && (
-        <div className="relative">
-          <div className="wide-load">
-            <div className="w-full justify-center flex flex-col items-center">
-              <Title title="Shop our Store" />
-            </div>
-            <div>
+        <section className="wide-load">
+          <div className="flex flex-col items-center gap-4">
+            <Title title="Shop Our Products" />
+            {[obj.image_one_url, obj.image_two_url, obj.service_one_image_url].some(Boolean) ? (
+              <div className="grid w-full grid-cols-1 sm:grid-cols-3 gap-4">
+                {[
+                  [obj.image_one_url, obj.image_one_alt_text || "Natural playground in Glens Falls"],
+                  [obj.image_two_url, obj.image_two_alt_text || "Natural playground in Mount Prospect"],
+                  [obj.service_one_image_url, "Tree deck"],
+                ].filter(([url]) => url).map(([url, alt]) => (
+                  <Link key={url} href="/products" className="block relative overflow-hidden rounded-md" style={{aspectRatio: "4 / 3"}}>
+                    <Image src={url} alt={alt} fill className="object-cover" sizes="(max-width: 640px) 100vw, 33vw" />
+                  </Link>
+                ))}
+              </div>
+            ) : (
               <Store category={category} />
-            </div>
+            )}
+            <Link href="/products" className="inline-flex items-center justify-center rounded-md bg-dark-green px-8 py-3 text-white font-semibold no-underline">
+              Shop Our Products
+            </Link>
           </div>
-        </div>
+        </section>
       )}
       {obj.widget_type === "Services" && (
         <div className="relative">
