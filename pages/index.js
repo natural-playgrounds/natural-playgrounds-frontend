@@ -25,26 +25,11 @@ export default function Page({ page, results, selected, category }) {
   );
 }
 
-export async function getStaticProps({ params }) {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/pages/homepage/?format=json`
-  );
-  const results = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/search/home/?format=json`
-  );
-  const selected = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/search/selected/?format=json`
-  );
-  const category = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/search/category/?format=json`
-  );
-
-  return {
-    props: {
-      page: await res.json(),
-      results: await results.json(),
-      selected: await selected.json(),
-      category: await category.json(),
-    },
-  };
+export async function getServerSideProps({ res }) {
+  res.setHeader("Cache-Control", "private, no-store, max-age=0");
+  const base = process.env.NEXT_PUBLIC_API_URL;
+  const responses = await Promise.all(["pages/homepage","search/home","search/selected","search/category"].map(path => fetch(`${base}/api/${path}/?format=json`, { cache: "no-store", headers: { "Cache-Control": "no-cache" } })));
+  if (responses.some(response => !response.ok)) throw new Error("Homepage API request failed");
+  const [page, results, selected, category] = await Promise.all(responses.map(response => response.json()));
+  return { props: { page, results, selected, category } };
 }
