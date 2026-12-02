@@ -28,6 +28,7 @@ export default function Product({ product }) {
     }
   }, [option, product.options]);
   const surfacing = product.options?.find(o => o.id === option)?.safety_surfacing_sqft;
+  const companions = Array.from(new Map([...(product.og_bundles || []), ...(product.og || [])].filter(p => p.href).map(p => [p.href, p])).values());
   const hasInstructions = Boolean(product.instructions_url || (option && product.option_instructions?.[option]));
   const instructionsHref = `/products/${product.slug}/instructions/${option ? `?option=${encodeURIComponent(option)}` : ""}`;
   return (
@@ -91,7 +92,7 @@ export default function Product({ product }) {
                 <Tab.Panels className="w-full">
                   {product.images.map((image) => (
                     <Tab.Panel key={image.id}>
-                      <button type="button" aria-label="Enlarge product photograph" onClick={() => setExpandedPhoto(image.image_url)} className="relative block w-full aspect-square cursor-zoom-in">
+                      <button type="button" aria-label="Enlarge product photograph" onClick={() => setExpandedPhoto(image.image_url)} className="relative block w-full cursor-zoom-in" style={{ aspectRatio: "1 / 1" }}>
                         <Image src={image.image_url} alt={image.caption || product.name} className="object-contain rounded-lg" fill />
                       </button>
                       {image.caption && <p className="mt-2 text-center text-sm text-gray-600">{image.caption}</p>}
@@ -101,14 +102,14 @@ export default function Product({ product }) {
               </Tab.Group>
             ) : (
               // Fallback when no product.images array
-              <div className="w-full aspect-w-1 aspect-h-1 bg-gray-200 rounded-lg overflow-hidden relative">
+              <div className="w-full bg-gray-200 rounded-lg overflow-hidden relative" style={{ aspectRatio: "1 / 1" }}>
                 {product.image_url ? (
-                  <Image
+                  <button type="button" aria-label="Enlarge product photograph" className="absolute inset-0 cursor-zoom-in" onClick={() => setExpandedPhoto(product.image_url)}><Image
                     src={product.image_url}
                     alt={`Product image of ${product.name}`}
-                    className="w-full h-full object-center object-cover"
+                    className="w-full h-full object-center object-contain"
                     fill
-                  />
+                  /></button>
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
                     <span className="text-gray-400">No image available</span>
@@ -271,95 +272,19 @@ export default function Product({ product }) {
             </div>
           </div>
         </div>
-        {product.og_bundles.length > 0 && (
-          <section
-            aria-labelledby="related-heading"
-            className="mt-10 border-t border-gray-200 py-16 px-4 sm:px-0"
-          >
-            <h2
-              id="related-heading"
-              className="text-xl font-bold text-gray-900"
-            >
-              This product is best when purchased with:
-            </h2>
-
-            <div className="mt-8 grid grid-cols-1 gap-y-12 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-4 xl:gap-x-8">
-              {product.og_bundles &&
-                product.og_bundles.map((bundle) => (
-                  <div key={bundle.id}>
-                    <div className="relative">
-                      <div className="relative w-full h-72 rounded-lg overflow-hidden">
-                        {bundle.image_url && (
-                          <Image
-                            src={bundle.image_url}
-                            alt={`Related Bundle Product`}
-                            className="w-full h-full object-center object-cover"
-                            fill
-                          />
-                        )}
-                      </div>
-                      <div className="relative mt-4">
-                        <h3 className="text-lg font-bold text-gray-900">
-                          {bundle.name}
-                        </h3>
-                      </div>
-                      <div className="absolute top-0 inset-x-0 h-72 rounded-lg p-4 flex items-end justify-end overflow-hidden">
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black opacity-50"
-                        />
-                      </div>
-                    </div>
-                    <div className="mt-2 flex flex-col justify-center align-center mx-auto">
-                      <Link href={bundle.href} className="button text-center no-underline">
-                        View Product
-                      </Link>
-                    </div>
-                  </div>
-                ))}
-            </div>
-          </section>
-        )}
-        {product.og.length > 0 && (
-          <section
-            aria-labelledby="related-heading"
-            className="mt-10 border-t-2 border-gray-700 py-8 px-4 sm:px-0"
-          >
-            <h2
-              id="related-heading"
-              className="text-xl font-bold text-gray-900"
-            >
-              Similar Products
-            </h2>
-
-            <div className="mt-8 grid grid-cols-1 gap-y-12 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-4 xl:gap-x-8">
-              {product.og &&
-                product.og.map((related) => (
-                  <div key={related.id}>
-                    <div className="relative">
-                      <div className="relative w-full h-72 rounded-lg overflow-hidden">
-                        {related.image_url && (
-                          <Image
-                            src={related.image_url}
-                            alt={`Related Product`}
-                            className="w-full h-full object-center object-cover"
-                            fill
-                          />
-                        )}
-                      </div>
-                      <div className="relative mt-4">
-                        <h3 className="text-lg font-bold text-gray-900">
-                          {related.name}
-                        </h3>
-                      </div>
-                    </div>
-                    <div className="mt-2 flex flex-col justify-center align-center mx-auto">
-                      <Link href={related.href} className="button text-center no-underline">
-                        View Product
-                      </Link>
-                    </div>
-                  </div>
-                ))}
+        {companions.length > 0 && (
+          <section className="mt-10 border-t border-gray-200 py-8 px-4 sm:px-0">
+            <h2 className="text-xl font-bold text-gray-900">Recommended Companion Products</h2>
+            <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+              {companions.map(related => (
+                <div key={related.href}>
+                  {related.image_url && <button type="button" aria-label={`Enlarge ${related.name} photograph`} onClick={() => setExpandedPhoto(related.image_url)} className="relative block w-full h-40 cursor-zoom-in">
+                    <Image src={related.image_url} alt={related.name} className="object-contain" fill />
+                  </button>}
+                  <h3 className="mt-2 font-bold">{related.name}</h3>
+                  <Link href={related.href} className="button text-center no-underline">View Product</Link>
+                </div>
+              ))}
             </div>
           </section>
         )}
