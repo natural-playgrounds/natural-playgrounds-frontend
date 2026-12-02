@@ -277,12 +277,12 @@ export default function Product({ product }) {
             <h2 className="text-xl font-bold text-gray-900">Recommended Companion Products</h2>
             <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
               {companions.map(related => (
-                <div key={related.href}>
+                <div key={related.href} className="flex flex-col items-center text-center h-full">
                   {related.image_url && <button type="button" aria-label={`Enlarge ${related.name} photograph`} onClick={() => setExpandedPhoto(related.image_url)} className="relative block w-full h-40 cursor-zoom-in">
                     <Image src={related.image_url} alt={related.name} className="object-contain" fill />
                   </button>}
-                  <h3 className="mt-2 font-bold">{related.name}</h3>
-                  <Link href={related.href} className="button text-center no-underline">View Product</Link>
+                  <h3 className="mt-2 mb-3 font-bold flex-1">{related.name}</h3>
+                  <Link href={related.href} className="button text-center no-underline w-full">View Product</Link>
                 </div>
               ))}
             </div>
