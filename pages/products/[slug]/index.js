@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { useState, useEffect } from "react";
-import { Tab } from "@headlessui/react";
+import { Tab, Dialog } from "@headlessui/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCartSlide } from "../../../hooks/use-cart-slide.js";
@@ -12,6 +12,7 @@ function classNames(...classes) {
 }
 export default function Product({ product }) {
   const { addItem, inCart } = useCart();
+  const [expandedPhoto, setExpandedPhoto] = useState(null);
   const [option, setOption] = useState("");
   const [optionName, setOptionName] = useState("");
   const [price, setPrice] = useState(0);
@@ -30,6 +31,16 @@ export default function Product({ product }) {
   const instructionsHref = `/products/${product.slug}/instructions/${option ? `?option=${encodeURIComponent(option)}` : ""}`;
   return (
     <main className="max-w-6xl mx-auto sm:pt-16 sm:px-6 lg:px-8">
+      <Dialog open={Boolean(expandedPhoto)} onClose={() => setExpandedPhoto(null)} className="relative z-50">
+        <div className="fixed inset-0 bg-black/90" aria-hidden="true" />
+        <div className="fixed inset-0 flex items-center justify-center p-4">
+          <Dialog.Panel className="relative w-full max-w-6xl">
+            <Dialog.Title className="sr-only">Full product photograph</Dialog.Title>
+            <button type="button" onClick={() => setExpandedPhoto(null)} className="absolute right-0 top-0 z-10 rounded bg-white px-4 py-2">Close</button>
+            {expandedPhoto && <img src={expandedPhoto} alt={product.name} className="mx-auto max-h-[85vh] max-w-full object-contain" />}
+          </Dialog.Panel>
+        </div>
+      </Dialog>
       <Head>
         <title>{product.name}</title>
       </Head>
@@ -46,6 +57,7 @@ export default function Product({ product }) {
                     {product.images.map((image) => (
                       <Tab
                         key={image.id}
+                        onClick={() => setExpandedPhoto(image.image_url)}
                         className="relative h-24 bg-white rounded-md flex items-center justify-center text-sm font-medium uppercase text-gray-900 cursor-pointer hover:bg-gray-50 focus:outline-none focus:ring focus:ring-offset-4 focus:ring-opacity-50"
                       >
                         {({ selected }) => (
@@ -78,9 +90,9 @@ export default function Product({ product }) {
                 <Tab.Panels className="w-full">
                   {product.images.map((image) => (
                     <Tab.Panel key={image.id}>
-                      <div className="relative w-full aspect-square">
+                      <button type="button" aria-label="Enlarge product photograph" onClick={() => setExpandedPhoto(image.image_url)} className="relative block w-full aspect-square cursor-zoom-in">
                         <Image src={image.image_url} alt={image.caption || product.name} className="object-contain rounded-lg" fill />
-                      </div>
+                      </button>
                       {image.caption && <p className="mt-2 text-center text-sm text-gray-600">{image.caption}</p>}
                     </Tab.Panel>
                   ))}
@@ -144,7 +156,7 @@ export default function Product({ product }) {
                   </div>
 
                   <div className="mt-10 flex flex-col-reverse sm:flex-row">
-                    <div className="w-full sm:w-1/2">
+                    <div className={price > 0 ? "w-full sm:w-1/2" : "w-full"}>
                       {price > 0 ? (
                         <button
                           type="button"
@@ -167,7 +179,7 @@ export default function Product({ product }) {
                           Add to Cart
                         </button>
                       ) : (
-                        <div className="max-w-xs flex-1 bg-gray-600 border border-transparent rounded-md py-3 px-8 flex items-center justify-center text-base font-medium text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-gray-500 sm:w-full cursor-not-allowed text-center">
+                        <div className="w-full flex-1 bg-gray-600 border border-transparent rounded-md py-3 px-8 flex items-center justify-center text-base font-medium text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-gray-500 sm:w-full cursor-not-allowed text-center">
                           Select an option to add to cart
                         </div>
                       )}
