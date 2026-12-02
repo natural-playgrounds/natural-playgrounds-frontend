@@ -6,6 +6,18 @@ import Loader from "react-loader-spinner";
 import Link from "next/link";
 import Image from "next/image";
 
+const normalize = value => String(value || "").toLowerCase().trim();
+function relevance(product, query) {
+  const q = normalize(query);
+  const name = normalize(product.name);
+  if (!q) return 0;
+  if (name === q) return 5;
+  if (name.startsWith(q)) return 4;
+  if (name.includes(q)) return 3;
+  if ([...(product.options || []), ...(product.add_ons || []), ...(product.core || [])].some(o => normalize(o.name).includes(q))) return 2;
+  return [product.search, product.description, product.meta_description, product.meta_keywords].some(v => normalize(v).includes(q)) ? 1 : 0;
+}
+
 export default function Search({ results, category, topSeller }) {
   const [localResults, setLocalResults] = useState(results);
   const [filterable, setFilterable] = useState([]);
@@ -36,7 +48,7 @@ export default function Search({ results, category, topSeller }) {
       let filteredResults = [];
       let lower = value.toLowerCase();
       results.filter(function (_result) {
-        if (_result.search && _result.search.includes(lower)) {
+        if (relevance(_result, lower) > 0) {
           filteredResults.push(_result);
         }
       });
@@ -208,7 +220,7 @@ export default function Search({ results, category, topSeller }) {
               )}
 
               <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-3">
-                {[...localResults].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base", numeric: true })).map((product, productIdx) => (
+                {[...localResults].sort((a, b) => relevance(b, router.query.search) - relevance(a, router.query.search) || a.name.localeCompare(b.name, undefined, { sensitivity: "base", numeric: true })).map((product, productIdx) => (
                   <Link key={productIdx} href={product.link} className="group flex flex-col h-full no-underline">
                     <div className="relative w-full aspect-[4/3] bg-white rounded-lg overflow-hidden">
                       {product.image_url || (product.images && product.images.length > 0 && product.images[0].image_url) ? (
