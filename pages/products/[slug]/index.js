@@ -34,12 +34,12 @@ export default function Product({ product }) {
   return (
     <main className="max-w-6xl mx-auto sm:pt-16 sm:px-6 lg:px-8">
       <Dialog open={Boolean(expandedPhoto)} onClose={() => setExpandedPhoto(null)} className="relative z-50">
-        <div className="fixed inset-0 bg-black/90" aria-hidden="true" />
+        <div className="fixed inset-0 bg-black/75" aria-hidden="true" />
         <div className="fixed inset-0 flex items-center justify-center p-4">
-          <Dialog.Panel className="relative w-full max-w-6xl">
+          <Dialog.Panel className="relative" style={{ width: "90vw", height: "90dvh" }}>
             <Dialog.Title className="sr-only">Full product photograph</Dialog.Title>
             <button type="button" onClick={() => setExpandedPhoto(null)} className="absolute right-0 top-0 z-10 rounded bg-white px-4 py-2">Close</button>
-            {expandedPhoto && <img src={expandedPhoto} alt={product.name} className="mx-auto max-h-[85vh] max-w-full object-contain" />}
+            {expandedPhoto && <img src={expandedPhoto} alt={product.name} className="mx-auto object-contain" style={{ width: "100%", height: "100%" }} />}
           </Dialog.Panel>
         </div>
       </Dialog>
