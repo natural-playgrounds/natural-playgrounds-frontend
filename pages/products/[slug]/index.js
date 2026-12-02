@@ -27,6 +27,7 @@ export default function Product({ product }) {
       }
     }
   }, [option, product.options]);
+  const surfacing = product.options?.find(o => o.id === option)?.safety_surfacing_sqft;
   const hasInstructions = Boolean(product.instructions_url || (option && product.option_instructions?.[option]));
   const instructionsHref = `/products/${product.slug}/instructions/${option ? `?option=${encodeURIComponent(option)}` : ""}`;
   return (
@@ -155,6 +156,7 @@ export default function Product({ product }) {
                     </div>
                   </div>
 
+                  {surfacing != null && <p className="mt-3 text-sm text-gray-700">Preliminary estimated safety surfacing: {surfacing.toLocaleString()} sq. ft. Actual requirements depend on final configuration and applicable safety standards.</p>}
                   <div className="mt-10 flex flex-col-reverse sm:flex-row">
                     <div className={price > 0 ? "w-full sm:w-1/2" : "w-full"}>
                       {price > 0 ? (
