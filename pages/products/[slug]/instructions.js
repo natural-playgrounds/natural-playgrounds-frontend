@@ -57,11 +57,11 @@ const Instructions = ({ product }) => {
           </div>
         </div>
         <div className="w-full print:px-12" ref={instructions}>
-          <style>{`.installation-instructions img { max-width: 100%; height: auto !important; } .installation-instructions img.instruction-logo { max-width: 200px; } .installation-instructions ol { list-style: decimal; padding-left: 2rem; } .installation-instructions li { margin-bottom: 1rem; }`}</style>
+          <style>{`.installation-instructions img { max-width: 100%; height: auto !important; } .installation-instructions img.instruction-logo { max-width: 200px !important; width: 200px !important; } .installation-instructions ol { list-style: decimal; padding-left: 2rem; } .installation-instructions li { margin-bottom: 1rem; }`}</style>
           <div
             className="installation-instructions mt-1 font-medium text-gray-900"
             dangerouslySetInnerHTML={{
-              __html: (product.instructions || "").replace(/<img\b[^>]*>/i, (tag, offset, html) => { const before = html.slice(0, offset).replace(/<[^>]*>/g, "").trim(); return before.length < 30 ? tag.replace(/<img\b/i, '<img class="instruction-logo"') : tag; }),
+              __html: (product.instructions || "").replace(/<img\b[^>]*>/i, (tag, offset, html) => { const before = html.slice(0, offset).replace(/<[^>]*>/g, "").trim(); return before.length < 160 && !/<(?:ol|li)\b/i.test(html.slice(0, offset)) ? tag.replace(/<img\b/i, '<img class="instruction-logo"') : tag; }),
             }}
           />
         </div>
