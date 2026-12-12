@@ -61,16 +61,16 @@ export default function Example() {
         <>
           <div>
             <div className="wide-load">
-              <div className="relative h-28 flex justify-between">
+              <div className="relative h-32 flex justify-between">
                 <div className="relative px-2 flex lg:px-0">
                   <div className="flex-shrink-0 flex items-center">
                     <Link href="/" className="z-10">
                       <Image
-                        className="no-underline" style={{ width: "clamp(145px, 18vw, 220px)", height: "auto", maxHeight: "100px", objectFit: "contain" }}
+                        className="no-underline" style={{ width: "clamp(155px, 20vw, 250px)", height: "auto", maxHeight: "118px", objectFit: "contain" }}
                         src="/company-logo.svg"
                         alt="Natural Playgrounds Company"
-                        width={220}
-                        height={100}
+                        width={250}
+                        height={117}
                       />
                     </Link>
                   </div>
