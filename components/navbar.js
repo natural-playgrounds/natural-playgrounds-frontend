@@ -66,10 +66,10 @@ export default function Example() {
                   <div className="flex-shrink-0 flex items-center">
                     <Link href="/" className="z-10">
                       <Image
-                        className="h-20 w-auto no-underline"
+                        className="no-underline" style={{ width: "clamp(145px, 18vw, 220px)", height: "auto", maxHeight: "100px", objectFit: "contain" }}
                         src="/company-logo.svg"
                         alt="Natural Playgrounds Company"
-                        width={213}
+                        width={220}
                         height={100}
                       />
                     </Link>
