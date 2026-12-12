@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Disclosure } from "@headlessui/react";
 import { SearchIcon } from "@heroicons/react/solid";
-import Logo from "../images/logo.png";
+
 import Image from "next/image";
 import { useCartSlide } from "../hooks/use-cart-slide";
 import {
@@ -66,10 +66,10 @@ export default function Example() {
                   <div className="flex-shrink-0 flex items-center">
                     <Link href="/" className="z-10">
                       <Image
-                        className="h-16 w-auto no-underline"
-                        src={Logo}
-                        alt="Natural Playgrounds Logo"
-                        width={161}
+                        className="h-20 w-auto no-underline"
+                        src="/company-logo.svg"
+                        alt="Natural Playgrounds Company"
+                        width={213}
                         height={100}
                       />
                     </Link>
