@@ -61,7 +61,7 @@ const Instructions = ({ product }) => {
           <div
             className="installation-instructions mt-1 font-medium text-gray-900"
             dangerouslySetInnerHTML={{
-              __html: (product.instructions || "").replace(/<img\b[^>]*>/i, (tag, offset, html) => { const before = html.slice(0, offset).replace(/<[^>]*>/g, "").trim(); return before.length < 160 && !/<(?:ol|li)\b/i.test(html.slice(0, offset)) ? tag.replace(/<img\b/i, '<img class="instruction-logo"') : tag; }),
+              __html: (product.instructions || "").replace(/<img\b[^>]*>/i, (tag, offset, html) => { const before = html.slice(0, offset).replace(/<[^>]*>/g, "").trim(); return !/<(?:ol|li)\b/i.test(html.slice(0, offset)) ? tag.replace(/<img\b/i, '<img style="width:200px!important;max-width:100%!important;height:auto!important;"') : tag; }),
             }}
           />
         </div>
