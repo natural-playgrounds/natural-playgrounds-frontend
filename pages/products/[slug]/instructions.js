@@ -21,6 +21,7 @@ const Instructions = ({ product, selectedOption }) => {
     .manual ol { list-style: decimal; }
     .manual li { margin-bottom: 0.6em; }
     .manual img { max-width: 100% !important; height: auto !important; display: block; margin: 1em auto; }
+    .manual img[data-instruction-logo] { width: 200px !important; max-width: 100% !important; height: auto !important; }
     .manual table { max-width: 100%; border-collapse: collapse; }
     .manual td, .manual th { padding: 0.4em; overflow-wrap: anywhere; }
     @media print {
@@ -70,7 +71,7 @@ const Instructions = ({ product, selectedOption }) => {
           <div
             className="mt-4 overflow-x-auto"
             dangerouslySetInnerHTML={{
-              __html: (selectedOption && product.option_instructions?.[selectedOption.id]) || product.instructions || "<p>Installation instructions are not currently available online. Please contact us for product-specific guidance before installation.</p>",
+              __html: ((selectedOption && product.option_instructions?.[selectedOption.id]) || product.instructions || "<p>Installation instructions are not currently available online. Please contact us for product-specific guidance before installation.</p>").replace(/<img\b[^>]*>/i, (tag, offset, html) => html.slice(0, offset).replace(/<[^>]*>/g, "").trim().length < 160 && !/<(?:ol|li)\b/i.test(html.slice(0, offset)) ? tag.replace(/<img\b/i, "<img data-instruction-logo") : tag),
             }}
           />
           <aside className="mt-8 pt-4 border-t border-gray-300">
