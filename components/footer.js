@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Logo from "../images/logo.png";
+
 import Social from "./social";
 const navigation = {
   learn_more: [
@@ -107,10 +107,10 @@ export default function Footer() {
           <div>
             <Image
               className="h-10 w-auto"
-              src={Logo}
-              alt="Natural Playgrounds Logo"
+              src="/company-logo.svg"
+              alt="Natural Playgrounds Company"
               width={250}
-              height={150}
+              height={117}
             />
             <p className="text-sm ">
               &copy; 2013 - {new Date().getFullYear()} Natural Playgrounds
